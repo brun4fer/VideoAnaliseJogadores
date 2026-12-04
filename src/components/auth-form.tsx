@@ -30,7 +30,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   const register = mode === "register";
   return <div className="flex min-h-screen items-center justify-center p-4"><Panel className="w-full max-w-md p-6">
-    <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-lg bg-cyan-300/10 text-cyan-200"><UsersRound/></span><div><Label>Player Analysis</Label><h1 className="mt-1 text-2xl font-bold text-white">{register ? "Create account" : "Sign in"}</h1></div></div>
+    <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-300/10 text-amber-200"><UsersRound/></span><div><Label>Player Analysis</Label><h1 className="mt-1 text-2xl font-bold text-white">{register ? "Create account" : "Sign in"}</h1></div></div>
     <p className="mt-4 text-sm text-slate-400">{register ? "Each account has a private workspace with its own team, players, matches and analyses." : "Access your team’s private data."}</p>
     <form onSubmit={(event) => void submit(event)} className="mt-6 space-y-4">
       {register ? <Field label="Name"><Input name="name" autoComplete="name" required/></Field> : null}
@@ -39,7 +39,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       {error ? <p className="text-sm text-red-300">{error}</p> : null}
       <Button className="w-full" variant="primary" disabled={busy}>{register ? <UserPlus size={16}/> : <LogIn size={16}/>} {busy ? "Processing…" : register ? "Create account" : "Sign in"}</Button>
     </form>
-    <p className="mt-5 text-center text-sm text-slate-500">{register ? "Already have an account?" : "Don’t have an account yet?"} <Link className="text-cyan-300 hover:text-cyan-200" href={register ? "/login" : "/register"}>{register ? "Sign in" : "Register"}</Link></p>
+    <p className="mt-5 text-center text-sm text-slate-500">{register ? "Already have an account?" : "Don’t have an account yet?"} <Link className="text-amber-300 hover:text-amber-200" href={register ? "/login" : "/register"}>{register ? "Sign in" : "Register"}</Link></p>
   </Panel></div>;
 }
 

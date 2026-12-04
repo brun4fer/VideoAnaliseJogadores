@@ -295,7 +295,7 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
   return <div className="flex min-h-0 flex-col gap-2 lg:h-[calc(100dvh-5rem)] lg:overflow-hidden">
     <input ref={fileRef} type="file" accept="video/*" className="hidden" onChange={(event) => void chooseVideo(event.target.files?.[0])}/>
 
-    {notice ? <div className="fixed bottom-4 right-4 z-[80] flex max-w-sm items-center gap-3 rounded-lg border border-cyan-300/20 bg-slate-950/95 px-3 py-2 text-xs text-cyan-100 shadow-2xl">
+    {notice ? <div className="fixed bottom-4 right-4 z-[80] flex max-w-sm items-center gap-3 rounded-lg border border-amber-300/20 bg-slate-950/95 px-3 py-2 text-xs text-amber-100 shadow-2xl">
       <span>{notice}</span><button type="button" aria-label="Close message" onClick={() => setNotice(null)}><X size={13}/></button>
     </div> : null}
 
@@ -303,7 +303,7 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
       <Link href={`/analysis/${matchId}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-white/10 bg-white/[.04] px-2.5 text-[10px] font-semibold text-slate-300 transition hover:bg-white/[.08] hover:text-white">
         <ArrowLeft size={12}/>Player tagging
       </Link>
-      <Link href={`/analysis/${matchId}/sync`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-cyan-300/20 bg-cyan-300/10 px-2.5 text-[10px] font-semibold text-cyan-100 transition hover:bg-cyan-300/20">
+      <Link href={`/analysis/${matchId}/sync`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-amber-300/20 bg-amber-300/10 px-2.5 text-[10px] font-semibold text-amber-100 transition hover:bg-amber-300/20">
         <RefreshCw size={12}/>Review and sync
       </Link>
       <label className="flex min-w-0 flex-1 items-center gap-2">
@@ -334,7 +334,7 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
           <Label>Player occurrences</Label><Badge>{occurrences.length}</Badge>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
-          {occurrences.length ? occurrences.map((action, index) => <button key={action.id} onClick={() => selectOccurrence(action)} className={`flex w-full items-center gap-1.5 border-b border-white/[.06] px-2 py-1.5 text-left transition hover:bg-white/[.06] ${selected?.id === action.id ? "bg-cyan-300/10" : ""}`}>
+          {occurrences.length ? occurrences.map((action, index) => <button key={action.id} onClick={() => selectOccurrence(action)} className={`flex w-full items-center gap-1.5 border-b border-white/[.06] px-2 py-1.5 text-left transition hover:bg-white/[.06] ${selected?.id === action.id ? "bg-amber-300/10" : ""}`}>
             <span className="w-4 shrink-0 text-right font-mono text-[8px] text-slate-600">{index + 1}</span>
             <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: actionResultColor(action.subActions[0]?.outcome || actionTypeByKey.get(action.subActions[0]?.actionKey || "")?.outcome) }}/>
             <span className="min-w-0 flex-1"><span className="block truncate text-[10px] font-semibold text-white">{action.player.name}</span><span className="block font-mono text-[8px] text-slate-500">{formatTime(action.startTimeSeconds)}–{formatTime(action.endTimeSeconds)}</span></span>
@@ -362,12 +362,12 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
               }
             }
           }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/> : <button className="flex h-full min-h-72 w-full flex-col items-center justify-center" onClick={() => fileRef.current?.click()}>
-            <FileVideo size={38} className="text-cyan-300"/>
+            <FileVideo size={38} className="text-amber-300"/>
             <p className="mt-2 text-xs text-slate-400">{selected ? "Select the match video" : "Select a player occurrence"}</p>
           </button>}
         </div>
         <div className="shrink-0 border-t border-white/10 p-2">
-          <input aria-label="Clip position" type="range" min={selected?.startTimeSeconds || 0} max={selected?.endTimeSeconds || 0} step={0.1} value={selected ? Math.max(selected.startTimeSeconds, Math.min(currentTime, selected.endTimeSeconds)) : 0} disabled={!sourceUrl || !selected} onChange={(event) => seekTo(Number(event.target.value))} className="w-full accent-cyan-300"/>
+          <input aria-label="Clip position" type="range" min={selected?.startTimeSeconds || 0} max={selected?.endTimeSeconds || 0} step={0.1} value={selected ? Math.max(selected.startTimeSeconds, Math.min(currentTime, selected.endTimeSeconds)) : 0} disabled={!sourceUrl || !selected} onChange={(event) => seekTo(Number(event.target.value))} className="w-full accent-amber-300"/>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2"><div className="flex gap-1">
             <Button size="icon" className="h-8 w-8" disabled={selectedIndex <= 0} onClick={() => selectOccurrence(occurrences[selectedIndex - 1])}><ChevronLeft size={15}/></Button>
             <Button size="icon" className="h-8 w-8" title="Back 5 seconds (←)" disabled={!sourceUrl || !selected} onClick={() => seekTo(currentTime - 5)}><Rewind size={14}/></Button>
@@ -377,7 +377,7 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
             <div className="flex overflow-hidden rounded-md border border-white/10">{[.5, 1, 2, 4].map((value) => <button key={value} type="button" onClick={() => {
               setRate(value);
               if (videoRef.current) videoRef.current.playbackRate = value;
-            }} className={`h-8 px-2 text-[10px] ${rate === value ? "bg-cyan-300 text-slate-950" : "bg-white/[.04] text-slate-300"}`}>{value}×</button>)}</div>
+            }} className={`h-8 px-2 text-[10px] ${rate === value ? "bg-amber-300 text-slate-950" : "bg-white/[.04] text-slate-300"}`}>{value}×</button>)}</div>
           </div><div className="flex items-center gap-2"><span className="font-mono text-xs text-white">{formatTime(currentTime)}{selected ? <span className="text-slate-600"> / {formatTime(selected.endTimeSeconds)}</span> : null}</span><VideoFullscreenButton targetRef={videoWorkspaceRef}/></div></div>
         </div>
       </Panel>
@@ -391,10 +391,10 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
                 playlistActiveRef.current = false;
                 videoRef.current?.pause();
                 setEditingOccurrence(selected);
-              }} className="inline-flex h-7 w-7 items-center justify-center rounded text-slate-400 transition hover:bg-cyan-300/10 hover:text-cyan-200"><Pencil size={12}/></button>
+              }} className="inline-flex h-7 w-7 items-center justify-center rounded text-slate-400 transition hover:bg-amber-300/10 hover:text-amber-200"><Pencil size={12}/></button>
               <button type="button" aria-label="Delete player occurrence" title="Delete player occurrence" onClick={() => void removeOccurrence(selected)} className="inline-flex h-7 w-7 items-center justify-center rounded text-slate-500 transition hover:bg-red-400/10 hover:text-red-200"><Trash2 size={12}/></button>
             </> : null}
-            <Crosshair size={15} className="ml-1 shrink-0 text-cyan-300"/>
+            <Crosshair size={15} className="ml-1 shrink-0 text-amber-300"/>
           </div>
         </div>
 
@@ -405,7 +405,7 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
           </div>
           {selected.period === null ? <p className="mt-1 shrink-0 text-[8px] leading-tight text-amber-100">Set the half limits in player tagging so this occurrence is assigned automatically.</p> : null}
 
-          <div className="mt-1 flex shrink-0 items-center justify-between"><Label className="text-[9px]">Action</Label>{editingId ? <button type="button" onClick={() => resetEditor()} className="inline-flex items-center gap-1 text-[8px] text-cyan-200"><X size={9}/>Cancel edit</button> : null}</div>
+          <div className="mt-1 flex shrink-0 items-center justify-between"><Label className="text-[9px]">Action</Label>{editingId ? <button type="button" onClick={() => resetEditor()} className="inline-flex items-center gap-1 text-[8px] text-amber-200"><X size={9}/>Cancel edit</button> : null}</div>
           <div className="mt-1 grid shrink-0 grid-cols-2 gap-1 xl:grid-cols-3">
             {types.map((type) => <button key={type.key} type="button" title={`${type.group}: ${type.name}`} onClick={() => {
               playlistActiveRef.current = false;
@@ -414,12 +414,12 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
             }} className={`h-6 truncate rounded border px-1 text-left text-[8px] font-semibold transition hover:brightness-125 ${selectedType?.key === type.key ? "text-white" : ""}`} style={{ borderColor: `${actionResultColor(type.outcome)}${selectedType?.key === type.key ? "ff" : "66"}`, backgroundColor: `${actionResultColor(type.outcome)}${selectedType?.key === type.key ? "28" : "0d"}`, color: selectedType?.key === type.key ? "#ffffff" : actionResultColor(type.outcome) }}>{type.name}</button>)}
           </div>
 
-          {editingId ? <div className="mt-1.5 shrink-0 rounded border border-cyan-300/20 bg-cyan-300/[.05] p-2">
+          {editingId ? <div className="mt-1.5 shrink-0 rounded border border-amber-300/20 bg-amber-300/[.05] p-2">
             <div className="flex items-end gap-2">
               <label className="min-w-0 flex-1"><Label className="text-[9px]">Action time (seconds)</Label><Input type="number" min={selected.startTimeSeconds} max={selected.endTimeSeconds} step={0.1} value={editingTime} onChange={(event) => setEditingTime(event.target.value)} className="mt-1 h-8 font-mono text-xs"/></label>
               <Button type="button" size="sm" className="h-8 shrink-0 px-2 text-[9px]" onClick={() => setEditingTime(String(roundTime(currentTime)))}>Use video time</Button>
             </div>
-            <div className="mt-1 flex items-center justify-between gap-2"><p className="text-[8px] text-slate-500">Allowed clip range: {formatTime(selected.startTimeSeconds)}–{formatTime(selected.endTimeSeconds)} · video at {formatTime(currentTime)}</p><button type="button" onClick={() => { videoRef.current?.pause(); setEditingOccurrence(selected); }} className="shrink-0 text-[8px] font-semibold text-cyan-200 hover:text-white">Edit clip range</button></div>
+            <div className="mt-1 flex items-center justify-between gap-2"><p className="text-[8px] text-slate-500">Allowed clip range: {formatTime(selected.startTimeSeconds)}–{formatTime(selected.endTimeSeconds)} · video at {formatTime(currentTime)}</p><button type="button" onClick={() => { videoRef.current?.pause(); setEditingOccurrence(selected); }} className="shrink-0 text-[8px] font-semibold text-amber-200 hover:text-white">Edit clip range</button></div>
           </div> : null}
 
           <div className="mt-1 flex shrink-0 items-center justify-between"><Label className="text-[9px]">Location</Label>{coordinate ? <button type="button" className="text-[8px] text-slate-500 hover:text-white" onClick={() => setCoordinate(null)}>Clear point</button> : <span className="text-[8px] text-slate-600">Click on the field</span>}</div>
@@ -444,7 +444,7 @@ export function SubactionWorkspace({ matchId }: { matchId: string }) {
                   }
                   setCurrentTime(item.eventTimeSeconds);
                 }}>{item.actionName} · {formatTime(item.eventTimeSeconds)}</button>
-                <button type="button" aria-label={`Edit ${item.actionName}`} title="Edit subaction" onClick={() => editSubaction(item)} className="inline-flex h-6 shrink-0 items-center gap-1 rounded px-1.5 text-[8px] font-semibold text-slate-400 hover:bg-cyan-300/10 hover:text-cyan-200"><Pencil size={10}/>Edit</button>
+                <button type="button" aria-label={`Edit ${item.actionName}`} title="Edit subaction" onClick={() => editSubaction(item)} className="inline-flex h-6 shrink-0 items-center gap-1 rounded px-1.5 text-[8px] font-semibold text-slate-400 hover:bg-amber-300/10 hover:text-amber-200"><Pencil size={10}/>Edit</button>
                 <button type="button" aria-label={`Delete ${item.actionName}`} title="Delete subaction" onClick={() => void removeSubaction(item)} className="inline-flex h-6 shrink-0 items-center gap-1 rounded px-1.5 text-[8px] font-semibold text-slate-500 hover:bg-red-400/10 hover:text-red-200"><Trash2 size={10}/>Delete</button>
               </div>) : <p className="py-1 text-[9px] text-slate-500">This occurrence is still unclassified.</p>}
             </div>
@@ -483,7 +483,7 @@ function OccurrenceEditDialog({ action, players, currentTime, duration, saving, 
   const latestRequired = Math.max(eventTime, ...action.subActions.map((item) => item.eventTimeSeconds));
 
   return <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="edit-occurrence-title">
-    <Panel className="w-full max-w-lg overflow-hidden border-cyan-300/20 bg-slate-950 shadow-2xl">
+    <Panel className="w-full max-w-lg overflow-hidden border-amber-300/20 bg-slate-950 shadow-2xl">
       <div className="flex items-start justify-between border-b border-white/10 px-5 py-4">
         <div>
           <Label>Edit player action</Label>

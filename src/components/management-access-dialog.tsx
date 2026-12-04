@@ -53,9 +53,9 @@ export function ManagementAccessDialog({ area, canDismiss, onDismiss, onUnlocked
   }
 
   return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="area-access-title">
-    <Panel className="relative w-full max-w-lg overflow-hidden border-cyan-300/20 bg-pitch-950 p-5 shadow-2xl sm:p-6">
+    <Panel className="relative w-full max-w-lg overflow-hidden border-amber-300/20 bg-pitch-950 p-5 shadow-2xl sm:p-6">
       {canDismiss ? <button type="button" aria-label="Close" onClick={onDismiss} className="absolute right-4 top-4 text-slate-500 hover:text-white"><X size={17}/></button> : null}
-      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-cyan-300/25 bg-cyan-300/10 text-cyan-200">
+      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-amber-300/25 bg-amber-300/10 text-amber-200">
         {recovering ? <KeyRound size={21}/> : <LockKeyhole size={21}/>}
       </div>
       <Label className="mt-4 block">Protected area</Label>
@@ -74,7 +74,7 @@ export function ManagementAccessDialog({ area, canDismiss, onDismiss, onUnlocked
         <Button variant="primary" className="w-full" disabled={busy}>{busy ? <Loader2 size={15} className="animate-spin"/> : recovering ? <ShieldCheck size={15}/> : <LockKeyhole size={15}/>} {recovering ? "Reset global password and unlock all" : `Unlock ${details.label}`}</Button>
       </form>
 
-      <button type="button" onClick={() => { setRecovering((value) => !value); setError(null); }} className="mt-3 w-full text-center text-xs text-slate-500 hover:text-cyan-200">{recovering ? "Back to area access" : "Forgot the global password?"}</button>
+      <button type="button" onClick={() => { setRecovering((value) => !value); setError(null); }} className="mt-3 w-full text-center text-xs text-slate-500 hover:text-amber-200">{recovering ? "Back to area access" : "Forgot the global password?"}</button>
     </Panel>
   </div>;
 }

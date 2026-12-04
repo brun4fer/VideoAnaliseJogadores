@@ -69,7 +69,7 @@ export function ManagementPasswordPanel() {
 function PasswordForm({ target, busy, onSubmit }: { target: AccessArea | "global"; busy: boolean; onSubmit: (event: FormEvent<HTMLFormElement>, target: AccessArea | "global") => void }) {
   const label = target === "global" ? "Global" : accessAreaDetails[target].label;
   return <form className={`rounded-lg border p-3 ${target === "global" ? "border-violet-400/25 bg-violet-400/[.06]" : "border-white/10 bg-black/10"}`} onSubmit={(event) => void onSubmit(event, target)}>
-    <div className="flex items-center justify-between"><Label>{label}</Label>{target === "global" ? <ShieldCheck size={14} className="text-violet-200"/> : <KeyRound size={14} className="text-cyan-300"/>}</div>
+    <div className="flex items-center justify-between"><Label>{label}</Label>{target === "global" ? <ShieldCheck size={14} className="text-violet-200"/> : <KeyRound size={14} className="text-amber-300"/>}</div>
     <div className="mt-2 grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end"><label><span className="text-[10px] text-slate-500">New password</span><Input name="password" type="password" autoComplete="new-password" className="mt-1" minLength={4} required/></label><label><span className="text-[10px] text-slate-500">Confirm</span><Input name="confirmation" type="password" autoComplete="new-password" className="mt-1" minLength={4} required/></label><Button size="sm" variant={target === "global" ? "primary" : "secondary"} disabled={busy}>{busy ? <Loader2 size={13} className="animate-spin"/> : "Change"}</Button></div>
   </form>;
 }
