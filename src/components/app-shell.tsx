@@ -88,10 +88,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-pitch-950/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1800px] items-center justify-between gap-2 px-2 py-2 sm:px-4">
         <Link href="/" className="flex min-w-0 shrink-0 items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-300/30 bg-cyan-300/10 text-cyan-200 shadow-glow"><UsersRound size={20} /></span>
-          <span className="min-w-0"><span className="block truncate text-sm font-semibold text-cyan-100">{account?.teamName?.toUpperCase() || "AP · OUR TEAM PERFORMANCE"}</span><span className="block truncate text-xs text-slate-400">{account?.name || "Our Team Performance"}</span></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-300/30 bg-amber-300/10 text-amber-200 shadow-glow"><UsersRound size={20} /></span>
+          <span className="min-w-0"><span className="block truncate text-sm font-semibold text-amber-100">{account?.teamName?.toUpperCase() || "AP · OUR TEAM PERFORMANCE"}</span><span className="block truncate text-xs text-slate-400">{account?.name || "Our Team Performance"}</span></span>
         </Link>
-        <div className="flex min-w-0 items-center gap-2"><a href={PORTAL_URL} target="_blank" rel="noreferrer" className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-2 text-xs text-cyan-100 transition hover:bg-cyan-300/10 hover:text-cyan-200" title="Abrir o All-in-One Football Ecosystem fora desta aplicação"><ArrowLeft size={16}/><span className="hidden 2xl:inline">All-in-One</span></a><nav className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-lg border border-white/10 bg-white/[.03] p-1">
+        <div className="flex min-w-0 items-center gap-2"><a href={PORTAL_URL} target="_blank" rel="noreferrer" className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-2 text-xs text-amber-100 transition hover:bg-amber-300/10 hover:text-amber-200" title="Abrir o All-in-One Football Ecosystem fora desta aplicação"><ArrowLeft size={16}/><span className="hidden 2xl:inline">All-in-One</span></a><nav className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-lg border border-white/10 bg-white/[.03] p-1">
           {links.map(({ href, label, icon: Icon, area }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return <Link key={href} href={href} onClick={(event) => {
@@ -101,7 +101,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 setPendingArea(area);
                 setShowManagementAccess(true);
               }
-            }} className={cn("inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-3 text-sm text-slate-300 transition hover:bg-white/[.08] hover:text-white", active && "bg-cyan-300/10 text-cyan-100 ring-1 ring-cyan-300/20")}><Icon size={16} /><span className="hidden sm:inline">{label}</span>{account && !isUnlocked(account, area) ? <LockKeyhole size={10} className="text-amber-300" aria-label="Locked"/> : null}</Link>;
+            }} className={cn("inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-3 text-sm text-slate-300 transition hover:bg-white/[.08] hover:text-white", active && "bg-amber-300/10 text-amber-100 ring-1 ring-amber-300/20")}><Icon size={16} /><span className="hidden sm:inline">{label}</span>{account && !isUnlocked(account, area) ? <LockKeyhole size={10} className="text-amber-300" aria-label="Locked"/> : null}</Link>;
           })}
         </nav><PwaInstallButton/><button type="button" aria-label="Sign out" onClick={() => void logout()} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-white/[.08] hover:text-white"><LogOut size={16}/></button></div>
       </div>
